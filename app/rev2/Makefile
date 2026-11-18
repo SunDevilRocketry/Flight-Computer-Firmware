@@ -84,7 +84,7 @@ $(MOD_DIR)/debug_sdr/debug_sdr.c 										\
 $(DRIVER_DIR)/baro/baro.c                                                \
 $(DRIVER_DIR)/buzzer/buzzer.c                                            \
 $(MOD_DIR)/error_sdr/error_sdr.c	                                  \
-$(MOD_DIR)/math_sdr/math_sdr.c										  \
+$(wildcard $(MOD_DIR)/math_sdr/*.c)											 \
 $(DRIVER_DIR)/flash/flash.c                                              \
 $(DRIVER_DIR)/ignition/ignition.c                                        \
 $(DRIVER_DIR)/imu/imu_dflt.c                                                  \
