@@ -36,12 +36,11 @@ REL_OPT = -O2
 ################################################################
 
 # commands automatically passed to gdb
-define GDB_COMMANDS
-target extended localhost:4242
-b main
-load
-c
-endef
+GDB_ARGS = \
+	-ex "target extended localhost:4242" \
+	-ex "b main" \
+	-ex "load" \
+	-ex "c"
 
 ################################################################
 # paths
@@ -449,9 +448,7 @@ clean:
 # debug
 ################################################################
 debug:
-	$(file > gdb_cmds.txt, $(GDB_COMMANDS))
-	arm-none-eabi-gdb -q -x gdb_cmds.txt build/$(TARGET).elf
-	rm gdb_cmds.txt
+	arm-none-eabi-gdb -q $(GDB_ARGS) build/$(TARGET).elf
 
 
 ################################################################
